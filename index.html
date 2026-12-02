@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TypeMaster - Typing Speed Test</title>
+  <meta name="description" content="Test and improve your typing speed, accuracy and productivity with TypeMaster.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Navigation ===== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand"><span class="brand-icon">&#9000;</span>TypeMaster</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#test">Typing Test</a>
+        <a href="#stats">Statistics</a>
+        <a href="#about">About</a>
+      </nav>
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle light and dark theme" title="Toggle theme">&#9728;</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section id="home" class="hero">
+      <div class="container">
+        <h1>Test Your <span class="grad">Typing Speed</span></h1>
+        <p class="hero-sub">Improve your typing speed, accuracy and productivity.</p>
+        <a href="#test" id="startBtn" class="btn btn-primary btn-lg">Start Typing Test</a>
+        <p class="hero-note">Every expert was once a beginner. Ten focused minutes a day add up fast.</p>
+      </div>
+    </section>
+
+    <!-- ===== Typing Test ===== -->
+    <section id="test" class="section">
+      <div class="container">
+        <h2 class="section-title">Typing Test</h2>
+
+        <!-- Live dashboard -->
+        <div class="grid-4" aria-live="off">
+          <div class="card stat"><span class="stat-label">WPM</span><span class="stat-value" id="statWpm">0</span><span class="stat-sub">words per minute</span></div>
+          <div class="card stat"><span class="stat-label">CPM</span><span class="stat-value" id="statCpm">0</span><span class="stat-sub">characters per minute</span></div>
+          <div class="card stat"><span class="stat-label">Accuracy</span><span class="stat-value" id="statAccuracy">0%</span><span class="stat-sub">correct characters</span></div>
+          <div class="card stat"><span class="stat-label">Errors</span><span class="stat-value err" id="statErrors">0</span><span class="stat-sub">incorrect characters</span></div>
+        </div>
+
+        <!-- Controls -->
+        <div class="card controls" id="controls">
+          <label>Duration
+            <select id="durationSelect">
+              <option value="15">15 Seconds</option>
+              <option value="30">30 Seconds</option>
+              <option value="60" selected>60 Seconds</option>
+              <option value="120">120 Seconds</option>
+            </select>
+          </label>
+          <label>Difficulty
+            <select id="difficultySelect">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+          <label>Text category
+            <select id="categorySelect">
+              <option value="general" selected>General English</option>
+              <option value="technology">Technology</option>
+              <option value="programming">Programming</option>
+              <option value="education">Education</option>
+              <option value="random">Random Sentences</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Test area -->
+        <div class="card test-card">
+          <div class="test-top">
+            <span class="badge" id="statusBadge">Ready</span>
+            <div class="timer" id="timer" role="timer" aria-label="Time remaining">60</div>
+            <span class="muted" id="progressText">0%</span>
+          </div>
+          <div class="progress"><div id="progressBar"></div></div>
+
+          <div class="text-display" id="textDisplay" aria-label="Text to type"></div>
+
+          <textarea id="typingInput" rows="3" placeholder="Click here and start typing. The timer starts with your first character."
+            autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Typing input"></textarea>
+
+          <div class="actions">
+            <button id="restartBtn" class="btn btn-primary">Restart Test</button>
+            <button id="resetBtn" class="btn btn-ghost">Reset</button>
+            <button id="soundBtn" class="btn btn-ghost">Sound: On</button>
+          </div>
+          <p class="hint"><kbd>Esc</kbd> restarts the test. Restart keeps this text; Reset restores default settings with a new text.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Statistics ===== -->
+    <section id="stats" class="section alt">
+      <div class="container">
+        <h2 class="section-title">Your Statistics</h2>
+        <div class="grid-4">
+          <div class="card stat"><span class="stat-label">Best WPM</span><span class="stat-value" id="sBest">0</span></div>
+          <div class="card stat"><span class="stat-label">Average WPM</span><span class="stat-value" id="sAvg">0</span></div>
+          <div class="card stat"><span class="stat-label">Best Accuracy</span><span class="stat-value" id="sAcc">0%</span></div>
+          <div class="card stat"><span class="stat-label">Tests Completed</span><span class="stat-value" id="sTotal">0</span></div>
+        </div>
+        <div class="card">
+          <div class="table-head">
+            <h3>Recent Tests</h3>
+            <button id="clearBtn" class="btn btn-danger">Clear History</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>WPM</th><th>CPM</th><th>Accuracy</th><th>Difficulty</th></tr></thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="section">
+      <div class="container narrow">
+        <h2 class="section-title">About TypeMaster</h2>
+        <p class="muted center">TypeMaster is a free typing practice tool that runs entirely in your browser. Your results are saved on your device only, so nothing is uploaded anywhere.</p>
+        <div class="grid-3">
+          <div class="card"><h3>How speed is measured</h3><p class="muted">WPM counts every 5 correct characters as one word, divided by the minutes you have typed.</p></div>
+          <div class="card"><h3>How accuracy is measured</h3><p class="muted">Accuracy is correct characters divided by all characters typed. Fix a mistake with Backspace to improve it.</p></div>
+          <div class="card"><h3>Get better</h3><p class="muted">Look ahead, keep your eyes on the text and favour accuracy first. Speed follows.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container">&copy; <span id="year"></span> TypeMaster. Built with HTML, CSS and JavaScript.</div></footer>
+
+  <!-- ===== Result modal ===== -->
+  <div class="overlay" id="resultOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="modal">
+      <h2 id="resultTitle">Test Complete</h2>
+      <span class="level" id="resLevel">Beginner</span>
+      <p class="muted" id="resMessage"></p>
+      <div class="result-grid">
+        <div><span id="resWpm">0</span><small>WPM</small></div>
+        <div><span id="resCpm">0</span><small>CPM</small></div>
+        <div><span id="resAcc">0%</span><small>Accuracy</small></div>
+        <div><span id="resTime">0s</span><small>Time taken</small></div>
+        <div><span id="resCorrect" class="ok">0</span><small>Correct</small></div>
+        <div><span id="resIncorrect" class="err">0</span><small>Incorrect</small></div>
+        <div><span id="resTyped">0</span><small>Characters typed</small></div>
+        <div><span id="resMistakes">0</span><small>Total mistakes made</small></div>
+      </div>
+      <div class="modal-actions">
+        <button id="tryAgainBtn" class="btn btn-primary">Try Again</button>
+        <button id="changeDiffBtn" class="btn btn-ghost">Change Difficulty</button>
+        <button id="homeBtn" class="btn btn-ghost">Back to Home</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
